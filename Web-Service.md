@@ -15,7 +15,7 @@ Connect to postgres using username postgres and password <custom_password> on po
 
 # High level architecture
 
-![](https://github.com/sej2020/Machine-Learning-Project/blob/docs/automl_arch.png)
+![automl_arch](https://github.com/sej2020/Machine-Learning-Project/blob/docs/automl_arch.png)
 
 Following is the high level workflow we can implement:
 
