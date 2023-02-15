@@ -13,7 +13,7 @@ Connect to postgres using username postgres and password <custom_password> on po
 5. Schedulers in python - https://www.geeksforgeeks.org/python-schedule-library/
 
 
-## Deploying an Object Store service (Madhavan Kalkunte Ramachandra)
+## Deploying an Object Store service
 
 We are using [Zenko Cloudserver] (https://www.zenko.io/cloudserver/), an S3 compatible object store service.
 
