@@ -13,6 +13,47 @@ Connect to postgres using username postgres and password <custom_password> on po
 5. Schedulers in python - https://www.geeksforgeeks.org/python-schedule-library/
 
 
+## Deploying an Object Store service (Madhavan Kalkunte Ramachandra)
+
+We are using [Zenko Cloudserver] (https://www.zenko.io/cloudserver/), an S3 compatible object store service.
+
+#### Local installation using docker
+
+To run with a file backend, run the following command:
+
+```
+mkdir -m 700 $(pwd)/dataPath
+mkdir -m 700 $(pwd)/metadataPath
+docker run -d --name s3server -e S3DATAPATH="$(pwd)/dataPath" -e S3METADATAPATH="$(pwd)/metadataPath" -p 8000:8000 scality/cloudserver
+```
+
+To run with an in-memory backend, run the following command:
+
+```
+docker run -d --name s3server -p 8000:8000 scality/cloudserver-latest
+```
+
+#### Accessing with AWS S3 CLI
+
+Install AWS CLI from [here](https://aws.amazon.com/cli/)
+
+add the following into *~/.aws/creditials* file
+
+```
+[default]
+aws_access_key_id = accessKey1
+aws_secret_access_key = verySecretKey1
+region = us-east-1
+```
+
+After this, you can use the AWS CLI to access the local deployment of s3 using **--endpoint=http://localhost:8000** option as follows:
+
+```
+aws s3 ls --endpoint-url http://localhost:8000
+```
+
+
+
 # High level architecture
 
 ![automl_arch](https://github.com/sej2020/Machine-Learning-Project/blob/docs/automl_arch.png)
