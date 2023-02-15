@@ -19,19 +19,26 @@ We are using [Zenko Cloudserver] (https://www.zenko.io/cloudserver/), an S3 comp
 
 #### Local installation using docker
 
+To pull the docker image, run the following command:
+```
+docker pull zenko/cloudserver
+```
+
+
+To run with an in-memory backend, run the following command:
+
+```
+docker run -d --name s3server -e S3BACKEND=mem -e SCALITY_ACCESS_KEY_ID=accessKey1 -e SCALITY_SECRET_ACCESS_KEY=verySecretKey1 -e SSL=FALSE -p 8000:8000 zenko/cloudserver
+```
+
 To run with a file backend, run the following command:
 
 ```
 mkdir -m 700 $(pwd)/dataPath
 mkdir -m 700 $(pwd)/metadataPath
-docker run -d --name s3server -e S3DATAPATH="$(pwd)/dataPath" -e S3METADATAPATH="$(pwd)/metadataPath" -p 8000:8000 scality/cloudserver
+docker run -d --name s3server -e S3BACKEND=file -e S3DATAPATH="$(pwd)/dataPath" -e S3METADATAPATH="$(pwd)/metadataPath" -p 8000:8000 scality/cloudserver
 ```
 
-To run with an in-memory backend, run the following command:
-
-```
-docker run -d --name s3server -p 8000:8000 scality/cloudserver-latest
-```
 
 #### Accessing with AWS S3 CLI
 
@@ -52,7 +59,7 @@ After this, you can use the AWS CLI to access the local deployment of s3 using *
 aws s3 ls --endpoint-url http://localhost:8000
 ```
 
-
+#### For more details refer https://s3-server.readthedocs.io/en/latest/DOCKER.html
 
 # High level architecture
 
