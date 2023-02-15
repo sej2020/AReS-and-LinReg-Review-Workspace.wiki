@@ -36,7 +36,7 @@ To run with a file backend, run the following command:
 ```
 mkdir -m 700 $(pwd)/dataPath
 mkdir -m 700 $(pwd)/metadataPath
-docker run -d --name s3server -e S3BACKEND=file -e S3DATAPATH="$(pwd)/dataPath" -e S3METADATAPATH="$(pwd)/metadataPath" -p 8000:8000 scality/cloudserver
+docker run -d --name s3server -e S3BACKEND=file -e S3DATAPATH="$(pwd)/dataPath" -e S3METADATAPATH="$(pwd)/metadataPath" -e SCALITY_ACCESS_KEY_ID=accessKey1 -e SCALITY_SECRET_ACCESS_KEY=verySecretKey1 -e SSL=FALSE -p 8000:8000 scality/cloudserver
 ```
 
 
