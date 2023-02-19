@@ -4,8 +4,9 @@
 2. Installing postgres on docker
 ```
 docker pull postgres
-docker run --net ml-network --name ml-postgres -p 5001:5432 -e POSTGRES_PASSWORD=<custom_password> -d postgres
+docker run --name auto-ml-postgres -p 5001:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=auto-ml-db -d postgres
 ```
+
 Connect to postgres using username postgres and password <custom_password> on port 5432
 
 3. (For reading) https://aws.amazon.com/s3/ , https://boto3.amazonaws.com/v1/documentation/api/latest/guide/s3-examples.html
