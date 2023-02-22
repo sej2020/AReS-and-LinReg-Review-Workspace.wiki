@@ -13,6 +13,12 @@ Connect to postgres using username postgres and password <custom_password> on po
 4. (For reading) https://towardsdatascience.com/sqlalchemy-python-tutorial-79a577141a91 , https://docs.sqlalchemy.org/en/14/dialects/postgresql.html
 5. Schedulers in python - https://www.geeksforgeeks.org/python-schedule-library/
 
+## Deploying RabbitMQ on Docker
+
+```
+docker pull rabbitmq
+docker run -d --hostname my-rabbit --name some-rabbit -p 8080:15672 rabbitmq:3-management
+```
 
 ## Deploying an Object Store service
 
