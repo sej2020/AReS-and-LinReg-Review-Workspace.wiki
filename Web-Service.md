@@ -41,9 +41,18 @@ docker run -d --name s3server -e S3BACKEND=mem -e SCALITY_ACCESS_KEY_ID=accessKe
 To run with a file backend, run the following command:
 
 ```
-mkdir -m 700 $(pwd)/dataPath
-mkdir -m 700 $(pwd)/metadataPath
-docker run -d --name s3server -v $(pwd)/dataPath:/var/s3/dataPath -v $(pwd)/metadataPath:/var/s3/metadataPath -e S3BACKEND=file -e S3DATAPATH="/var/s3/dataPath" -e S3METADATAPATH="/var/s3/metadataPath" -e SCALITY_ACCESS_KEY_ID=accessKey1 -e SCALITY_SECRET_ACCESS_KEY=verySecretKey1 -e SSL=FALSE -p 8000:8000 zenko/cloudserver
+mkdir -m 700 $(pwd)/data
+mkdir -m 700 $(pwd)/metadata
+docker run -d --name s3server_file \
+-v $(pwd)/locationConfig.json:/usr/src/app/locationConfig.json \
+-v $(pwd)/authdata.json:/usr/src/app/conf/authdata.json \
+-v $(pwd)/data:/usr/src/app/localData -v $(pwd)/metadata:/usr/src/app/localMetadata \
+-e S3BACKEND=file \
+-e SCALITY_ACCESS_KEY_ID=accessKey1 \
+-e SCALITY_SECRET_ACCESS_KEY=verySecretKey1 \
+-e REMOTE_MANAGEMENT_DISABLE=1 \
+-p 8000:8000 -d zenko/cloudserver
+fbedbb8f2d3173839b0df4424be046b8046f98966f5fbfe858f48f344474aac2
 ```
 
 
