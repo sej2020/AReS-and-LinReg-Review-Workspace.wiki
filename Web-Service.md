@@ -106,3 +106,11 @@ For every status, the event listener will call an appropriate functions called e
 ## ML Models
 
 These are functions that contain specific regression/classification model implementations.
+
+## Docker commands to run all services:
+
+```
+docker run --network host -d --name webserver -e POSTGRES_PORT=5432 -e TEMP_UPLOAD_DIR="/automl_webserver/uploads" -e TEMP_DOWNLOAD_DIR="/automl_webserver/downloads" -p 8081:8081 madhavankr/automlwebserver
+docker run --network host -d --name consumer -e POSTGRES_PORT=5432 -e TEMP_UPLOAD_DIR="/automl_webserver/uploads" -e TEMP_DOWNLOAD_DIR="/automl_webserver/downloads"  madhavankr/automlconsumer
+docker run --entrypoint '/bin/sh' -d -p 8080:4200 --name ui madhavankr/automlui -c "ng serve --ssl true --host 0.0.0.0 --disable-host-check"
+```
